@@ -62,10 +62,13 @@ public class RobotContainer {
 
     // Schedule `exampleMethodCommand` when the Xbox controller's B button is pressed,
     // cancelling on release.
-    controller.rightBumper().whileTrue(new InstantCommand(() -> shooter.shoot(-.5)));
-    controller.leftBumper().whileTrue(new InstantCommand(() -> shooter.shoot(.15)));
-    controller.rightBumper().whileFalse(new InstantCommand(() -> shooter.shoot(0)));
-    controller.leftBumper().whileFalse(new InstantCommand(() -> shooter.shoot(0)));
+
+    //make shooter shoot on a button press
+
+    controller.a().onTrue(new InstantCommand(() -> shooter.spin(0.5))); //use the shoot method that you made and pass in the speed
+    controller.a().onTrue(new InstantCommand(() -> shooter.spin(0))); //use the shoot method that you made and pass in the speed
+
+    //use shooter subsystem object
   }
 
   public CommandXboxController getController() {
