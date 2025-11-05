@@ -60,12 +60,8 @@ public class RobotContainer {
     new Trigger(m_exampleSubsystem::exampleCondition)
         .onTrue(new ExampleCommand(m_exampleSubsystem));
 
-    // Schedule `exampleMethodCommand` when the Xbox controller's B button is pressed,
-    // cancelling on release.
-    controller.rightBumper().whileTrue(new InstantCommand(() -> shooter.shoot(-.5)));
-    controller.leftBumper().whileTrue(new InstantCommand(() -> shooter.shoot(.15)));
-    controller.rightBumper().whileFalse(new InstantCommand(() -> shooter.shoot(0)));
-    controller.leftBumper().whileFalse(new InstantCommand(() -> shooter.shoot(0)));
+    controller.a().onTrue(new InstantCommand(() ->shooter.shoot(0.5)));
+    controller.a().onFalse(new InstantCommand(() ->shooter.shoot(0)));
   }
 
   public CommandXboxController getController() {
