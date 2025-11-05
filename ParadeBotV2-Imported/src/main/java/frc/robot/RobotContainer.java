@@ -26,7 +26,9 @@ public class RobotContainer {
   // The robot's subsystems and commands are defined here...
   private final ExampleSubsystem m_exampleSubsystem = new ExampleSubsystem();
   private final DriveTrain driveTrain = new DriveTrain(this);
-  private final Shooter shooter = new Shooter();
+
+  private final Shooter m_Shooter = new Shooter();
+
 
   // Replace with CommandPS4Controller or CommandJoystick if needed
   private final CommandXboxController controller =
@@ -62,10 +64,9 @@ public class RobotContainer {
 
     // Schedule `exampleMethodCommand` when the Xbox controller's B button is pressed,
     // cancelling on release.
-    controller.rightBumper().whileTrue(new InstantCommand(() -> shooter.shoot(-.5)));
-    controller.leftBumper().whileTrue(new InstantCommand(() -> shooter.shoot(.15)));
-    controller.rightBumper().whileFalse(new InstantCommand(() -> shooter.shoot(0)));
-    controller.leftBumper().whileFalse(new InstantCommand(() -> shooter.shoot(0)));
+
+controller.a().onTrue(new InstantCommand(() -> m_Shooter.spin(0.5)));
+controller.a().onFalse(new InstantCommand(() -> m_Shooter.spin(0)));
   }
 
   public CommandXboxController getController() {
@@ -80,5 +81,6 @@ public class RobotContainer {
   public Command getAutonomousCommand() {
     // An example command will be run in autonomous
     return Autos.exampleAuto(m_exampleSubsystem);
-  }
+  
+}
 }
