@@ -37,7 +37,7 @@ public class RobotContainer {
     driveTrain.setDefaultCommand(
       new Drive(
         driveTrain,
-        () -> controller.getLeftY(),
+        () -> controller.getLeftY()*.75,
         () -> controller.getRightX()
       )
     );
@@ -62,8 +62,8 @@ public class RobotContainer {
 
     // Schedule `exampleMethodCommand` when the Xbox controller's B button is pressed,
     // cancelling on release.
-    controller.rightBumper().whileTrue(new InstantCommand(() -> shooter.shoot(-.5)));
-    controller.leftBumper().whileTrue(new InstantCommand(() -> shooter.shoot(.15)));
+    controller.leftBumper().whileTrue(new InstantCommand(() -> shooter.shoot(-.3)));
+    controller.rightBumper().onTrue(new InstantCommand(() -> shooter.shoot(.3)));
     controller.rightBumper().whileFalse(new InstantCommand(() -> shooter.shoot(0)));
     controller.leftBumper().whileFalse(new InstantCommand(() -> shooter.shoot(0)));
   }

@@ -17,10 +17,10 @@ import frc.robot.RobotContainer;
 
 public class DriveTrain extends SubsystemBase {
   
-  private static WPI_VictorSPX leftLeader = new WPI_VictorSPX(3); //Ports
+  private static WPI_VictorSPX leftLeader = new WPI_VictorSPX(1); //Ports
   private WPI_VictorSPX leftFollow = new WPI_VictorSPX(2);
-  private static WPI_VictorSPX rightLeader = new WPI_VictorSPX(0);
-  private WPI_VictorSPX rightFollow = new WPI_VictorSPX(1);
+  private static WPI_VictorSPX rightLeader = new WPI_VictorSPX(0); //good
+  private WPI_VictorSPX rightFollow = new WPI_VictorSPX(3);
 
   private static DifferentialDrive chassis;
   private static RobotContainer robotContainer;
@@ -43,7 +43,7 @@ public class DriveTrain extends SubsystemBase {
 
   @Override
   public void periodic() {
-    chassis.arcadeDrive(-robotContainer.getController().getLeftY(), -robotContainer.getController().getRightX());
+    chassis.arcadeDrive(-robotContainer.getController().getLeftY()*.6, -robotContainer.getController().getRightX()*.75);
   }
 
  public void arcadeDrive(double throttle, double turn) {
